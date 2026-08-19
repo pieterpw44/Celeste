@@ -1,0 +1,12 @@
+*.exe
+*.ilk
+*.pdb
+*.dll
+*.zip
+*.obj
+*.exp
+.vscode
+.vs
+cpp_properties.json
+settings.json
+.clangd
