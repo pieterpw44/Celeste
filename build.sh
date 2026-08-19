@@ -1,3 +1,5 @@
 #!/bin/bash
 
-clang src/main.cpp -o celeste.exe
+libs=-luser32
+
+clang src/main.cpp -o celeste.exe $libs
