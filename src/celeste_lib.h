@@ -15,6 +15,11 @@
 #elif __APPLE__
 #define DEBUG_BREAK() __builtin_trap()
 #endif
+
+#define BIT(x) 1 << (x)
+#define KB(x) ((unsigned long long)1024 * (x))
+#define MB(x) ((unsigned long long)1024 * KB(x))
+#define GB(x) ((unsigned long long)1024 * MB(x))
 // *****************************************************************************************
 //                              LOGGING
 // *****************************************************************************************
@@ -146,7 +151,7 @@ bool file_exists(char* filePath)
 
 long get_file_size(char* filePath)
 {
-    SM_ASSERT(filePath, "No filePath supplied");
+    //SM_ASSERT(filePath, "No filePath supplied");
 
     long fileSize = 0;
     auto file = fopen(filePath, "rb");
@@ -166,9 +171,9 @@ long get_file_size(char* filePath)
 
 char* read_file(char* filePath, int* fileSize, char* buffer)
 {
-    SM_ASSERT(filePath, "No filePath supplied");
-    SM_ASSERT(fileSize, "No file size supplied");
-    SM_ASSERT(buffer, "No buffer supplied");
+    // SM_ASSERT(filePath, "No filePath supplied");
+    // SM_ASSERT(fileSize, "No file size supplied");
+    // SM_ASSERT(buffer, "No buffer supplied");
 
     *fileSize = 0;
     auto file = fopen(filePath, "rb");

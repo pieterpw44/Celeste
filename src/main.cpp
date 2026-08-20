@@ -1,26 +1,39 @@
 #include "celeste_lib.h"
-#include "platform.h"
+#include "input.h"
+
+#define GL_GLEXT_PROTOTYPES
 #include "glcorearb.h"
+#include "platform.h"
 
 #ifdef _WIN32
 #include "win32_platform.cpp"
 #endif
 
-#include "gl_renderer.h"
+#include "gl_renderer.cpp"
 
 int main(void)
 {
-    if (create_window(1200, 720, "Celeste Clone"))
+    BumpAllocator transientStorage = make_allocator(MB(50));
+
+    if (!create_window(1200, 720, "Celeste Clone"))
     {
-        SM_TRACE("Test");
-        SM_ERROR("Test");
-        SM_WARN("Test");
+        SM_ASSERT(false, "Failed to create window.");
+        return -1;
+    }
+    input.screenSizeX = 1200;
+    input.screenSizeY = 720;
+
+    if (!gl_init(&transientStorage))
+    {
+
     }
  
     while (running)
     {
-        update_window();    
+        update_window();     
+        gl_render();
 
+        platform_swap_buffers();
     }
 
     return 0;

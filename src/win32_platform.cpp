@@ -8,6 +8,7 @@
 //                              Windows Globals
 // *****************************************************************************************
 static HWND window;
+static HDC DC;
 
 // *****************************************************************************************
 //                              Platform Implementation
@@ -21,6 +22,15 @@ LRESULT CALLBACK window_callback(HWND wnd, UINT msg, WPARAM wParam, LPARAM lPara
         case WM_CLOSE:
         {
             running = false;
+            break;
+        }
+
+        case WM_SIZE:
+        {
+            RECT rect = {};
+            GetClientRect(wnd, &rect);
+            input.screenSizeX = rect.right - rect.left;
+            input.screenSizeY = rect.bottom - rect.top;
             break;
         }
 
@@ -51,7 +61,7 @@ bool create_window(int w, int h, const char* title)
 
     int dwStyle = WS_OVERLAPPEDWINDOW;
     PFNWGLCHOOSEPIXELFORMATARBPROC wglChoosePixelFormatARB = nullptr;
-    PFNWGLCREATECONTEXTATTRIBSARBPROC wglCreateContextAttribARB = nullptr;
+    PFNWGLCREATECONTEXTATTRIBSARBPROC wglCreateContextAttribsARB = nullptr;
 
     // Fake Window Initialisation - for Opengl context acquisition
     {
@@ -109,9 +119,9 @@ bool create_window(int w, int h, const char* title)
         }
 
         wglChoosePixelFormatARB = (PFNWGLCHOOSEPIXELFORMATARBPROC)platform_load_gl_function("wglChoosePixelFormatARB");
-        wglCreateContextAttribARB = (PFNWGLCREATECONTEXTATTRIBSARBPROC)platform_load_gl_function("wglCreateContextAttribARRB");
+        wglCreateContextAttribsARB = (PFNWGLCREATECONTEXTATTRIBSARBPROC)platform_load_gl_function("wglCreateContextAttribsARB");
 
-        if (!wglChoosePixelFormatARB || wglCreateContextAttribARB)
+        if (!wglChoosePixelFormatARB || !wglCreateContextAttribsARB)
         {
             SM_ASSERT(false, "Failed to retrieve proc address");
             return false;
@@ -144,7 +154,7 @@ bool create_window(int w, int h, const char* title)
             return false;
         }
 
-        HDC DC = GetDC(window);
+        DC = GetDC(window);
         if (!DC)
         {
             SM_ASSERT(false, "Failed to acquire DC");
@@ -191,7 +201,7 @@ bool create_window(int w, int h, const char* title)
             0
         };
 
-        HGLRC RC = wglCreateContextAttribARB(DC, 0, contextAttribs);
+        HGLRC RC = wglCreateContextAttribsARB(DC, 0, contextAttribs);
         if (!RC)
         {
             SM_ASSERT(false, "Failed to set the rendering context");
@@ -238,4 +248,9 @@ void* platform_load_gl_function(char* funcName)
     }
 
     return (void*)proc;
+}
+
+void platform_swap_buffers()
+{
+    SwapBuffers(DC);
 }
