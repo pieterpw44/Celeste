@@ -42,7 +42,7 @@ enum TextColour
 template<typename ...Args>
 void _log(const char* prefix, const char* msg, TextColour colour, Args ...args)
 {
-    static char* ColourTable[COUNT] =
+    static const char* ColourTable[COUNT] =
     {
         "\x1b[30m",         //TEXT_COLOR_BLACK
         "\x1b[31m",         //TEXT_COLOR_RED   
