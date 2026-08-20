@@ -25,7 +25,8 @@ int main(void)
 
     if (!gl_init(&transientStorage))
     {
-
+        SM_ASSERT(false, "OpenGL not initialised");
+        return -1;
     }
  
     while (running)
