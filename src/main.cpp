@@ -1,3 +1,5 @@
+#include "celeste_lib.h"
+
 // *****************************************************************************************
 //                              Platform Globals
 // *****************************************************************************************
@@ -91,7 +93,12 @@ void update_window()
 
 int main(void)
 {
-    create_window(1200, 720, "Celeste Clone");
+    if (create_window(1200, 720, "Celeste Clone"))
+    {
+        SM_TRACE("Test");
+        SM_ERROR("Test");
+        SM_WARN("Test");
+    }
  
     while (running)
     {

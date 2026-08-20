@@ -2,4 +2,4 @@
 
 libs=-luser32
 
-clang src/main.cpp -o celeste.exe $libs
+clang++ -g src/main.cpp -o celeste.exe $libs
